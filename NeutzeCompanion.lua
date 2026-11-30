@@ -163,7 +163,6 @@ end
 local function WriteMacro(pet)
   if not pet or not CreateMacro then return nil end
   if InCombatLockdown() then NC.macroPending = true; return "Macro updates after combat." end
-  NeutzePantry.RenameMacro("Companion", MACRO, function(b) return b:find("SummonPetByGUID", 1, true) or b:find("CallCompanion", 1, true) end, true)
   local idx = GetMacroIndexByName(MACRO)
   if idx and idx > 0 then EditMacro(idx, MACRO, PetIcon(pet), MacroBody(pet)); return nil end
   local _, perChar = GetNumMacros()
@@ -178,6 +177,7 @@ NC.WriteMacro = function() return WriteMacro(FindPet(DB().name)) end
 local function SetPet(name)
   local d = DB()
   NC.lastNote = nil
+  local before = d.name
   d.name = name and name:gsub("^%s+", ""):gsub("%s+$", "") or ""
   local pet = FindPet(d.name)
   if d.name == "" then
@@ -186,7 +186,8 @@ local function SetPet(name)
     local note = WriteMacro(pet)
     if status then status:SetText("|cff33ff33Found:|r " .. pet.name .. " - it will be summoned whenever no pet is out." .. (note and ("  " .. note) or "")) end
     NC.lastNote = note
-    if CanSummon() and (not pet.guid or SummonedGUID() ~= pet.guid) then Summon(pet) end   -- swap to the new choice now
+    -- Swap to a newly chosen pet now; opening the options page (same name) leaves a pet you called by hand alone.
+    if d.name ~= before and CanSummon() and (not pet.guid or SummonedGUID() ~= pet.guid) then Summon(pet) end
   else
     if status then status:SetText("|cffff5555Not found|r in your pet journal. Check the spelling (the pet's name as shown in the journal).") end
   end
@@ -207,7 +208,7 @@ local function CurrentPetName()
 end
 
 local function Check(label, key, anchor, tip)
-  local cb = CreateFrame("CheckButton", nil, panel, "InterfaceOptionsCheckButtonTemplate")
+  local cb = CreateFrame("CheckButton", nil, panel, "UICheckButtonTemplate")
   cb:SetPoint("TOPLEFT", anchor, "BOTTOMLEFT", 0, -8)
   local t = cb.Text or cb.text or _G[(cb.GetName and cb:GetName() or "") .. "Text"]
   if not t and cb.CreateFontString then t = cb:CreateFontString(nil, "ARTWORK", "GameFontHighlight"); t:SetPoint("LEFT", cb, "RIGHT", 2, 0) end

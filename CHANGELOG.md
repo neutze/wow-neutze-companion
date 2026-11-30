@@ -1,6 +1,9 @@
 # Changelog
 
 ## v0.1.0 — 2026-11-30
+- Opening the options page no longer summons your chosen pet over one you called by hand.
+- The old "Companion" macro is no longer renamed. Its checkboxes use the standard template.
+- For WoW Forever only: the TOC lists Interface 16001 (Classic Era's 11509 is gone).
 - Sits in the **Neutze's** group and category in the AddOns list, and its page under the one **Neutze's** options entry (Options > AddOns > Neutze's).
 - The pet field is no longer repeated in Pantry's panel. Its page under Neutze's is the place for it.
 - The character macro is now called **NPcoPet** (NP + module code, like the Pantry macros). Your old "Companion" macro is renamed on login and stays on your bars.
