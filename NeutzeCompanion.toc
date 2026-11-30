@@ -1,7 +1,7 @@
 ## Interface: 16001, 11509
 ## Title: Neutze's Companion
 ## Notes: Type the companion pet you want on this character; it is summoned again automatically whenever it is missing. /nc
-## Author: Johannes (written with Claude)
+## Author: neutze
 ## Version: 0.1.0
 ## IconTexture: Interface\AddOns\NeutzeCompanion\icon
 ## Category: Neutze's

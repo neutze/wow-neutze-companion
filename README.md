@@ -19,5 +19,9 @@ CurseForge app, or download `NeutzeCompanion-v0.0.1.zip` from [Releases](https:/
 
 Part of the **Neutze's** suite: [Pantry](https://github.com/neutze/wow-neutze-pantry) · [Stable](https://github.com/neutze/wow-neutze-stable)
 
+## Feedback and wishes
+
+Feedback, ideas and wishes are very welcome. Leave a comment on the add-on's CurseForge page or open an issue on GitHub; every one is read and helps make the next version better.
+
 ## License
 MIT
