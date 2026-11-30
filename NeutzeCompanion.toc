@@ -9,5 +9,7 @@
 ## Dependencies: NeutzePantry
 ## SavedVariablesPerCharacter: NeutzeCompanionDB
 ## X-Part-Of: Neutze's
+## X-Website: https://github.com/neutze/wow-neutze-companion
+## X-License: MIT
 
 NeutzeCompanion.lua
