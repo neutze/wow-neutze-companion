@@ -1,7 +1,8 @@
 # Changelog
 
-## Unreleased
-- The pet field is no longer repeated in Pantry's panel. Its page under Neutze's Pantry is the place for it.
+## v0.1.0 — 2026-11-30
+- Sits in the **Neutze's** group and category in the AddOns list, and its page under the one **Neutze's** options entry (Options > AddOns > Neutze's).
+- The pet field is no longer repeated in Pantry's panel. Its page under Neutze's is the place for it.
 - The character macro is now called **NPcoPet** (NP + module code, like the Pantry macros). Your old "Companion" macro is renamed on login and stays on your bars.
 - Now requires Neutze's Pantry. The options page moved under Options > AddOns > Neutze's Pantry.
 
