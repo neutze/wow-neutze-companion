@@ -265,7 +265,7 @@ panel:SetScript("OnShow", function(self)
   SetPet(DB().name)
 end)
 
--- options page under Neutze's Pantry (Options > AddOns > Neutze's Pantry > Neutze's Companion)
+-- options page under Neutze's (Options > AddOns > Neutze's > Neutze's Companion)
 local OpenPanel = NeutzePantry.AddSubPage(panel)
 
 SLASH_NEUTZECOMPANION1 = "/nc"
