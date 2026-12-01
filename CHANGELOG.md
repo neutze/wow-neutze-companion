@@ -1,5 +1,9 @@
 # Changelog
 
+## v0.2.0 — 2026-12-01
+- New: menus, buttons and chat messages in German on a German client; every other language shows English. The texts sit in `Locales.lua`, so another language is one more block there.
+- New: eating and drinking are recognized in every language (the game's own names of Food and Drink).
+
 ## v0.1.1 — 2026-12-01
 - Fixed: the NPcoPet macro can be created when you have 18 or more character macros (WoW Forever allows 30).
 - Fixed: after three summons that bring no pet out it stops trying until you change zone, leave a fight or dismount, instead of trying every 5 seconds.

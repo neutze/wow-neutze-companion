@@ -4,6 +4,8 @@
 -- casting, channeling, or eating/drinking. Optional: pause in dungeons, raids and battlegrounds.
 NeutzeCompanion = NeutzeCompanion or {}
 local NC = NeutzeCompanion
+local _, ns = ...
+local L = ns.L
 local PREFIX = "|cff66ccffNeutze's Companion|r: "
 
 local function DB()
@@ -66,7 +68,17 @@ local function Dismiss()
 end
 
 -- ---------- when is it OK to summon ----------
+-- The eating and drinking buffs. Matched by name, so the game's own (translated) names of Food (433) and Drink (430)
+-- are added to the English ones.
 local FOOD = { ["Food"]=true, ["Drink"]=true, ["Food & Drink"]=true, ["Refreshment"]=true }
+local function SpellName(id)
+  if C_Spell and C_Spell.GetSpellName then return C_Spell.GetSpellName(id) end
+  if GetSpellInfo then return (GetSpellInfo(id)) end
+end
+for _, id in ipairs({ 433, 430 }) do
+  local ok, n = pcall(SpellName, id)
+  if ok and type(n) == "string" and n ~= "" then FOOD[n] = true end
+end
 local function EatingNow()
   for i = 1, 40 do
     local name = UnitBuff and UnitBuff("player", i)
@@ -176,15 +188,15 @@ end
 -- Create or update the macro; returns a short note (or nil).
 local function WriteMacro(pet)
   if not pet or not CreateMacro then return nil end
-  if InCombatLockdown() then NC.macroPending = true; return "Macro updates after combat." end
+  if InCombatLockdown() then NC.macroPending = true; return L["Macro updates after combat."] end
   local idx = GetMacroIndexByName(MACRO)
   if idx and idx > 0 then EditMacro(idx, MACRO, PetIcon(pet), MacroBody(pet)); return nil end
   -- just try: the client knows its own cap (Forever allows 30 per character; MAX_CHARACTER_MACROS can say 18)
   local ok, made = pcall(CreateMacro, MACRO, PetIcon(pet), MacroBody(pet), true)
   if not ok or not made or made == 0 then
-    return "|cffff5555Character macro tab is full|r - free a slot for the \"NPcoPet\" macro."
+    return L["|cffff5555Character macro tab is full|r - free a slot for the \"NPcoPet\" macro."]
   end
-  return "Macro |cffffd200NPcoPet|r created on the character tab - drag it to your bar."
+  return L["Macro |cffffd200NPcoPet|r created on the character tab - drag it to your bar."]
 end
 NC.WriteMacro = function() return WriteMacro(FindPet(DB().name)) end
 
@@ -195,15 +207,15 @@ local function SetPet(name)
   d.name = name and name:gsub("^%s+", ""):gsub("%s+$", "") or ""
   local pet = FindPet(d.name)
   if d.name == "" then
-    if status then status:SetText("No companion set for this character.") end
+    if status then status:SetText(L["No companion set for this character."]) end
   elseif pet then
     local note = WriteMacro(pet)
-    if status then status:SetText("|cff33ff33Found:|r " .. pet.name .. " - it will be summoned whenever no pet is out." .. (note and ("  " .. note) or "")) end
+    if status then status:SetText(L["|cff33ff33Found:|r %s - it will be summoned whenever no pet is out."]:format(pet.name) .. (note and ("  " .. note) or "")) end
     NC.lastNote = note
     -- Swap to a newly chosen pet now; opening the options page (same name) leaves a pet you called by hand alone.
     if d.name ~= before and CanSummon() and (not pet.guid or SummonedGUID() ~= pet.guid) then Summon(pet) end
   else
-    if status then status:SetText("|cffff5555Not found|r in your pet journal. Check the spelling (the pet's name as shown in the journal).") end
+    if status then status:SetText(L["|cffff5555Not found|r in your pet journal. Check the spelling (the pet's name as shown in the journal)."]) end
   end
   return pet
 end
@@ -245,11 +257,11 @@ panel:SetScript("OnShow", function(self)
   local sub = self:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
   sub:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -6)
   sub:SetWidth(580); sub:SetJustifyH("LEFT")
-  sub:SetText("Type the companion pet for THIS character. Whenever you have no pet out, it is summoned again (after login, loading screens, landing, dismounting, reviving, eating). A pet you call by hand is left alone.")
+  sub:SetText(L["Type the companion pet for THIS character. Whenever you have no pet out, it is summoned again (after login, loading screens, landing, dismounting, reviving, eating). A pet you call by hand is left alone."])
 
   local label = self:CreateFontString(nil, "ARTWORK", "GameFontNormal")
   label:SetPoint("TOPLEFT", sub, "BOTTOMLEFT", 0, -16)
-  label:SetText("Companion for this character:")
+  label:SetText(L["Companion for this character:"])
 
   box = CreateFrame("EditBox", nil, self, "InputBoxTemplate")
   box:SetSize(260, 24)
@@ -263,20 +275,20 @@ panel:SetScript("OnShow", function(self)
   local use = CreateFrame("Button", nil, self, "UIPanelButtonTemplate")
   use:SetSize(150, 22)
   use:SetPoint("LEFT", box, "RIGHT", 8, 0)
-  use:SetText("Use current pet")
+  use:SetText(L["Use current pet"])
   use:SetScript("OnClick", function()
     local n = CurrentPetName()
-    if n then box:SetText(n); SetPet(n) else status:SetText("Summon a pet first, then click this.") end
+    if n then box:SetText(n); SetPet(n) else status:SetText(L["Summon a pet first, then click this."]) end
   end)
 
   status = self:CreateFontString(nil, "ARTWORK", "GameFontHighlightSmall")
   status:SetPoint("TOPLEFT", box, "BOTTOMLEFT", -6, -6)
   status:SetWidth(580); status:SetJustifyH("LEFT")
 
-  local c1 = Check("Put the pet away while stealthed or feigning death", "dismissStealth", status,
-                   "So it doesn't give you away.")
-  Check("Pause in dungeons, raids and battlegrounds", "pauseInstances", c1,
-        "No automatic summoning inside instances.")
+  local c1 = Check(L["Put the pet away while stealthed or feigning death"], "dismissStealth", status,
+                   L["So it doesn't give you away."])
+  Check(L["Pause in dungeons, raids and battlegrounds"], "pauseInstances", c1,
+        L["No automatic summoning inside instances."])
   SetPet(DB().name)
 end)
 
@@ -289,7 +301,7 @@ SlashCmdList.NEUTZECOMPANION = function(msg)
   msg = msg and msg:gsub("^%s+", ""):gsub("%s+$", "") or ""
   if msg ~= "" then
     local pet = SetPet(msg)
-    print(PREFIX .. (pet and ("companion set to " .. pet.name .. ".") or ("no pet called \"" .. msg .. "\" in your pet journal.")))
+    print(PREFIX .. (pet and L["companion set to %s."]:format(pet.name) or L["no pet called \"%s\" in your pet journal."]:format(msg)))
     return
   end
   OpenPanel()
