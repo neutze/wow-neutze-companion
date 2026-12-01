@@ -4,7 +4,7 @@
 
 One companion pet per character for **World of Warcraft: Forever**, always out.
 
-Type the pet you want on this character: `/nc Mechanical Squirrel`, or use Options > AddOns > Neutze's > Neutze's Companion. Whenever you have no pet out, it's summoned again: after login, loading screens, landing, dismounting, reviving and eating. A pet you call by hand is left alone.
+Type the pet you want on this character: `/nc Mechanical Squirrel` (or `/companion`), or use Options > AddOns > Neutze's > Neutze's Companion. Whenever you have no pet out, it's summoned again: after login, loading screens, landing, dismounting, reviving and eating. A pet you call by hand is left alone.
 
 - Never summons in combat, while stealthed, invisible or feigning death, mounted, on a flight path, casting or eating.
 - Options: put the pet away in stealth (on by default), pause in dungeons, raids and battlegrounds.
@@ -15,9 +15,9 @@ Type the pet you want on this character: `/nc Mechanical Squirrel`, or use Optio
 ![Companion field](screenshots/companion-field.png)
 
 ## Install
-On CurseForge it comes in the one Neutze download, **Neutze's Pantry**, with Core and the other add-ons. By hand: download `NeutzeCompanion-v0.1.0.zip` from [Releases](https://github.com/neutze/wow-neutze-companion/releases) (and Neutze's Core) into `World of Warcraft/_forever_/Interface/AddOns/`.
+On CurseForge it comes in the one Neutze download, **Neutze's Pantry**, with Core and the other add-ons. By hand: download `NeutzeCompanion-vX.Y.Z.zip` from [Releases](https://github.com/neutze/wow-neutze-companion/releases) (and Neutze's Core) into `World of Warcraft/_forever_/Interface/AddOns/`.
 
-Part of the **Neutze's** suite: [Pantry](https://github.com/neutze/wow-neutze-pantry) · [Stable](https://github.com/neutze/wow-neutze-stable)
+Part of the Neutze add-ons for WoW Forever; the [Neutze's Pantry](https://github.com/neutze/wow-neutze-pantry) README lists them all.
 
 ## Feedback and wishes
 
