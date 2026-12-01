@@ -6,7 +6,7 @@ One companion pet per character for **World of Warcraft: Forever**, always out.
 
 Type the pet you want on this character: `/nc Mechanical Squirrel` (or `/companion`), or use Options > AddOns > Neutze's > Neutze's Companion. Whenever you have no pet out, it's summoned again: after login, loading screens, landing, dismounting, reviving and eating. A pet you call by hand is left alone.
 
-- Never summons in combat, while stealthed, invisible or feigning death, mounted, on a flight path, casting or eating.
+- Never summons in combat, while stealthed or feigning death, mounted, on a flight path, casting or eating.
 - Options: put the pet away in stealth (on by default), pause in dungeons, raids and battlegrounds.
 - Writes a character macro **NPcoPet** with the pet's icon, so you can call it from your bar (once after login and whenever you change the pet; in combat it waits until combat ends). Clear the pet name to stop.
 - **Requires [Neutze's Core](https://github.com/neutze/wow-neutze-core)** (folder `NeutzePantry`; it comes in the same download). This add-on's options page sits under Neutze's.

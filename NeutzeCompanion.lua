@@ -1,6 +1,6 @@
 -- Neutze's Companion: keeps the companion pet you typed in for this character summoned.
 -- It only summons when you have NO pet out, so a pet you call by hand is left alone.
--- Never in combat, while stealthed/invisible/feigning, mounted, on a flight path, dead,
+-- Never in combat, while stealthed or feigning death, mounted, on a flight path, dead,
 -- casting, channeling, or eating/drinking. Optional: pause in dungeons, raids and battlegrounds.
 NeutzeCompanion = NeutzeCompanion or {}
 local NC = NeutzeCompanion
@@ -67,7 +67,7 @@ end
 
 -- ---------- when is it OK to summon ----------
 local FOOD = { ["Food"]=true, ["Drink"]=true, ["Food & Drink"]=true, ["Refreshment"]=true }
-local function EatingOrDrinking()
+local function EatingNow()
   for i = 1, 40 do
     local name = UnitBuff and UnitBuff("player", i)
     if not name then
@@ -79,6 +79,12 @@ local function EatingOrDrinking()
     if FOOD[name] then return true end
   end
   return false
+end
+
+-- pcall: right after a fight the game can still hide a buff's name; when it can't be read, wait for the next check.
+local function EatingOrDrinking()
+  local ok, eating = pcall(EatingNow)
+  return (not ok) or eating
 end
 
 local function Hidden()
@@ -99,14 +105,21 @@ local function CanSummon()
   return true
 end
 
+-- Summons in a row that brought no pet out (the game can refuse one); the 5 s check stops after three.
+local tries, triedName = 0, nil
+local RETRY = { PLAYER_ENTERING_WORLD = true, ZONE_CHANGED_NEW_AREA = true, PLAYER_UNGHOST = true, PLAYER_ALIVE = true,
+                PLAYER_REGEN_ENABLED = true, PLAYER_MOUNT_DISPLAY_CHANGED = true }
+
 function NC.Check()
   local d = DB()
   if d.dismissStealth and Hidden() and SummonedGUID() and not InCombatLockdown() then Dismiss(); return end
   if not d.name or d.name == "" then return end
-  if SummonedGUID() then return end                 -- a pet is out (yours or one you called by hand)
+  if d.name ~= triedName then tries, triedName = 0, d.name end
+  if SummonedGUID() then tries = 0; return end      -- a pet is out (yours or one you called by hand)
   if not CanSummon() then return end
+  if tries >= 3 then return end                     -- three summons brought no pet: wait for the next zone, fight or mount
   local pet = FindPet(d.name)
-  if pet then Summon(pet) end
+  if pet then tries = tries + 1; pcall(Summon, pet) end
 end
 
 -- ---------- events ----------
@@ -129,6 +142,7 @@ f:SetScript("OnEvent", function(_, e, unit)
     NC.macroDone, NC.macroPending = true, false
     if C_Timer and NC.WriteMacro then C_Timer.After(3, NC.WriteMacro) end   -- keep the "NPcoPet" macro current
   end
+  if RETRY[e] then tries = 0 end
   Soon(e == "PLAYER_ENTERING_WORLD" and 4 or 1.5)
 end)
 if C_Timer and C_Timer.NewTicker then C_Timer.NewTicker(5, function() NC.Check() end) end  -- after eating, landing, ...
@@ -165,11 +179,11 @@ local function WriteMacro(pet)
   if InCombatLockdown() then NC.macroPending = true; return "Macro updates after combat." end
   local idx = GetMacroIndexByName(MACRO)
   if idx and idx > 0 then EditMacro(idx, MACRO, PetIcon(pet), MacroBody(pet)); return nil end
-  local _, perChar = GetNumMacros()
-  if perChar and perChar >= (MAX_CHARACTER_MACROS or 18) then
+  -- just try: the client knows its own cap (Forever allows 30 per character; MAX_CHARACTER_MACROS can say 18)
+  local ok, made = pcall(CreateMacro, MACRO, PetIcon(pet), MacroBody(pet), true)
+  if not ok or not made or made == 0 then
     return "|cffff5555Character macro tab is full|r - free a slot for the \"NPcoPet\" macro."
   end
-  CreateMacro(MACRO, PetIcon(pet), MacroBody(pet), true)
   return "Macro |cffffd200NPcoPet|r created on the character tab - drag it to your bar."
 end
 NC.WriteMacro = function() return WriteMacro(FindPet(DB().name)) end
@@ -259,7 +273,7 @@ panel:SetScript("OnShow", function(self)
   status:SetPoint("TOPLEFT", box, "BOTTOMLEFT", -6, -6)
   status:SetWidth(580); status:SetJustifyH("LEFT")
 
-  local c1 = Check("Put the pet away while stealthed, invisible or feigning death", "dismissStealth", status,
+  local c1 = Check("Put the pet away while stealthed or feigning death", "dismissStealth", status,
                    "So it doesn't give you away.")
   Check("Pause in dungeons, raids and battlegrounds", "pauseInstances", c1,
         "No automatic summoning inside instances.")

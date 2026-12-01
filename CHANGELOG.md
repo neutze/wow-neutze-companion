@@ -1,6 +1,10 @@
 # Changelog
 
 ## v0.1.0 — 2026-11-30
+- Fixed: the NPcoPet macro can be created when you have 18 or more character macros (WoW Forever allows 30).
+- Fixed: after three summons that bring no pet out it stops trying until you change zone, leave a fight or dismount, instead of trying every 5 seconds.
+- Fixed: a buff the game still hides right after a fight can no longer cause an error; the check waits for the next round.
+- Fixed: the options and the README no longer say "invisible"; it reacts to stealth and Feign Death.
 - Opening the options page no longer summons your chosen pet over one you called by hand.
 - The old "Companion" macro is no longer renamed. Its checkboxes use the standard template.
 - For WoW Forever only: the TOC lists Interface 16001 (Classic Era's 11509 is gone).
